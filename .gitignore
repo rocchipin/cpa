@@ -1,0 +1,11 @@
+# Fichiers privés : restent sur cet ordinateur, jamais envoyés sur GitHub
+*.md
+prompts/
+
+# Configuration de l'éditeur
+.idea/
+*.iml
+
+# Photos des fiches et notes de travail
+images/
+docs/

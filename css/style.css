@@ -1,0 +1,158 @@
+/* Sobre et calme : un seul élément à lire, pas d'animation, fort contraste. */
+:root {
+  --fond: #FAF8F5;
+  --texte: #1E293B;
+  --vert: #2E7D4F;
+  --vert-fonce: #245F3D;
+  --gris: #64748B;
+  --or: #E0A100;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: 'Andika', 'Comic Sans MS', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navbar-brand { font-weight: 700; }
+.navbar .dropdown-item { font-size: 1.15rem; padding: .6rem 1.2rem; }
+
+/* ---------- Accueil ---------- */
+.accueil { padding: 1.5rem 0 3rem; }
+.accueil h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-bottom: 1.5rem; }
+.fiche-bloc {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.fiche-bloc h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.exercice-ligne { margin-bottom: 1rem; }
+.exercice-ligne:last-child { margin-bottom: 0; }
+.exercice-ligne h3 { font-size: 1.2rem; color: var(--gris); margin-bottom: .5rem; }
+.exercice-ligne .btn { min-height: 3.25rem; font-size: 1.2rem; margin: 0 .5rem .5rem 0; padding: .5rem 1.25rem; }
+
+/* ---------- Activité ---------- */
+.activite {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 60px);
+  padding: 1rem 0;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.activite-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.activite-titre { color: var(--gris); font-size: 1rem; }
+.compteur { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 700; white-space: nowrap; }
+.etoile { color: var(--or); }
+
+.carte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #E2E8F0;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  min-height: 35dvh;
+}
+
+.texte { margin: 0; text-align: center; line-height: 1.3; overflow-wrap: normal; }
+.texte-syllabe { font-size: clamp(3.5rem, 18vw, 8rem); letter-spacing: .04em; }
+.texte-mot     { font-size: clamp(2.4rem, 10vw, 5.5rem); }
+.texte-phrase  { font-size: clamp(1.8rem, 6.5vw, 3.8rem); }
+
+.bravo { font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 700; color: var(--vert); margin: 0; }
+.bravo-etoiles { font-size: clamp(1.8rem, 6vw, 3rem); margin: .5rem 0 0; }
+
+.progression { text-align: center; color: var(--gris); font-size: 1.1rem; }
+
+.boutons {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+}
+.boutons .btn {
+  min-height: 4.5rem;
+  font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+  font-weight: 700;
+  border-radius: 1rem;
+}
+.btn-valider { background: var(--vert); border-color: var(--vert); color: #fff; }
+.btn-valider:hover, .btn-valider:focus, .btn-valider:active { background: var(--vert-fonce) !important; border-color: var(--vert-fonce) !important; color: #fff !important; }
+.btn-retour { border-width: 2px; }
+
+.btn-reset { align-self: center; color: var(--gris); font-size: 1rem; }
+
+/* ---------- Texte : les phrases s'ajoutent en dessous, la phrase à lire est foncée ---------- */
+.carte-texte { align-items: stretch; justify-content: flex-start; }
+.lecture-texte { width: 100%; }
+.texte-numero { color: var(--gris); font-size: 1rem; margin: 0 0 1rem; }
+.phrase { font-size: clamp(1.6rem, 5.5vw, 2.6rem); line-height: 1.5; margin: 0 0 .75rem; }
+.phrase-lue { color: var(--gris); }
+.muette { background: linear-gradient(transparent 20%, #FFE04A 20% 80%, transparent 80%); color: inherit; padding: 0; }
+.connu { display: inline-block; line-height: 1.25; border-radius: .45em; box-shadow: 0 0 0 .08em #1D6FD1; }
+.couleurs { display: flex; justify-content: center; gap: .75rem; }
+.btn-couleur {
+  min-height: 3.25rem;
+  padding: .5rem .9rem;
+  font-size: 1.15rem;
+  white-space: nowrap;
+  color: var(--texte);
+  background: #fff;
+  border: 2px solid;
+  border-radius: 1rem;
+}
+.btn-couleur:hover { background: #fff; color: var(--texte); }
+.btn-connus, .btn-connus:hover { border-color: #1D6FD1; }
+.btn-muettes, .btn-muettes:hover { border-color: #E0B400; }
+.btn-connus[aria-pressed="true"] { background: #1D6FD1; border-color: #1D6FD1; color: #fff; }
+.btn-muettes[aria-pressed="true"] { background: #FFE04A; border-color: #E0B400; }
+
+/* ---------- Calcul ---------- */
+.activite-calcul { gap: .6rem; }
+.activite-calcul .carte { padding: .75rem; min-height: 0; }
+.consigne { font-size: clamp(1.1rem, 3.5vw, 1.5rem); margin: 0; text-align: center; }
+/* La hauteur suit l'écran pour que le dessin, les nombres et les boutons tiennent ensemble. */
+.dessin { width: 100%; height: auto; max-width: 620px; max-height: calc(100dvh - 455px); min-height: 200px; }
+.dessin text {
+  font-size: 105px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--texte);
+}
+.dessin .a-trouver { fill: var(--vert); }
+.message { min-height: 1.5em; margin: 0; font-size: 1.4rem; font-weight: 700; line-height: 1.5; }
+.message-bravo { color: var(--vert); }
+
+.nombres { display: grid; grid-template-columns: repeat(10, 1fr); gap: .5rem; }
+.btn-nombre {
+  min-height: 3.75rem;
+  padding: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--texte);
+  background: #fff;
+  border: 2px solid #94A3B8;
+  border-radius: .75rem;
+}
+.btn-nombre.choisi, .btn-nombre.choisi:disabled { background: var(--vert); border-color: var(--vert); color: #fff; opacity: 1; }
+.activite-calcul .boutons .btn { min-height: 4rem; }
+@media (max-width: 640px) {
+  .nombres { grid-template-columns: repeat(5, 1fr); }
+  .dessin { max-height: calc(100dvh - 480px); min-height: 170px; }
+  .btn-nombre { min-height: 3.25rem; }
+  .activite-calcul .boutons .btn { min-height: 3.5rem; padding: .25rem; font-size: 1.25rem; white-space: nowrap; }
+}

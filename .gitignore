@@ -1,4 +1,4 @@
-# Fichiers privés : restent sur cet ordinateur, jamais envoyés sur GitHub
+adf# Fichiers privés : restent sur cet ordinateur, jamais envoyés sur GitHub
 *.md
 prompts/
 
@@ -9,3 +9,4 @@ prompts/
 # Photos des fiches et notes de travail
 images/
 docs/
+/exemples/lecture_k.html

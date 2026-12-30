@@ -54,6 +54,79 @@ const DESSINS = {
 
 const FICHES = [
   {
+    id: '18',
+    titre: 'Fiche 18',
+    son: '[r]',
+    exercices: [
+      {
+        id: 'syllabes',
+        titre: 'Syllabes',
+        type: 'syllabe',
+        parties: 3,
+        items: [
+          'ra', 're', 'ri', 'ro', 'ru', 'reau', 'ry', 'rau', 'rî',
+          'ral', 'ril', 'rol', 'rul', 'raul', 'ryl', 'reaul', 'ram', 'rim', 'rom', 'rym',
+          'rum', 'reaum', 'ar', 'ir', 'or', 'ur', 'aur', 'yr', 'eaur', 'arr', 'irr', 'orr',
+          'urr', 'aurr', 'yrr', 'tar', 'taur', 'tyr', 'turr', 'mar', 'mir', 'tor', 'rap',
+          'por', 'iro', 'ryt', 'urra', 'yrro', 'tirre', 'tarri', 'torre', 'turry'
+        ]
+      },
+      {
+        id: 'mots',
+        titre: 'Mots et phrases',
+        type: 'mot',
+        parties: 3,
+        items: [
+          'la rue', 'un mur', 'un rat', 'une mare', 'rire',
+          'une armure', 'des rames', 'un rameau', 'un râteau', 'partir',
+          'des larmes', 'une marmite', 'la porte', 'Je vais dans le préau.',
+          // « la trousse », « une parure » et « un cartable » sont ajoutés à la main sur la fiche.
+          'une marmotte', 'la Terre', 'une tarte', 'la trousse',
+          'une pelure de pomme de terre', 'une parure', 'un cartable',
+          'des milliards de dollars', 'Il tire au but.', 'Elle a la parole.'
+        ]
+      }
+    ]
+  },
+  {
+    id: '19',
+    titre: 'Fiche 19',
+    son: '[tr] [pr]',
+    exercices: [
+      {
+        id: 'syllabes',
+        titre: 'Syllabes',
+        type: 'syllabe',
+        parties: 3,
+        items: [
+          // [tr]
+          'tra', 'tro', 'tre', 'tri', 'trô', 'tru', 'trau', 'try', 'treau',
+          'tral', 'trim', 'trup', 'trap', 'trip', 'tram', 'trop', 'tril', 'trol',
+          // [pr]
+          'pry', 'pra', 'preau', 'pre', 'pri', 'pro', 'pru', 'prau', 'prâ',
+          'pryl', 'prol', 'prul', 'pral', 'prat', 'prot', 'prit', 'pram', 'prim'
+        ]
+      },
+      {
+        id: 'mots',
+        titre: 'Mots et phrases',
+        type: 'mot',
+        parties: 3,
+        items: [
+          'le préau', 'C\'est pratique', 'Je trie.',
+          'une mûre', 'une prune', 'une truie', 'un titre',
+          'le rythme', 'les primates', 'une truite', 'un plâtre',
+          'des ratures', 'une parure', 'les prix', 'une martre',
+          'Je suis en retard.', 'Il a pris ma montre.', 'C\'est triste.',
+          'un porc', 'C\'est de l\'eau pure.', 'C\'est trop rare.',
+          'une alarme', 'un marteau', 'le métro', 'un parapluie',
+          'L\'as-tu attrapé ?', 'Il tripote une poterie.', 'Elle prie.',
+          'une trappe', 'C\'est propre.', 'Elle triture la pâte à tarte.'
+        ]
+      }
+    ]
+  },
+  {
     id: '21',
     titre: 'Fiche 21',
     son: '[k]',
@@ -107,6 +180,48 @@ const FICHES = [
           // Sur la fiche, « champagne » est une image : mot écrit en entier, à valider.
           'une coupe de champagne', 'un macaque',
           'une querelle', 'la coque du bateau', 'des koalas'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'revisions',
+    titre: 'Révisions', // album « Les maisons »
+    exercices: [
+      {
+        id: 'phrases',
+        titre: 'Phrases',
+        type: 'phrase',
+        parties: [8, 7], // colonne de gauche, colonne de droite
+        items: [
+          // Colonne de gauche (avec la dernière phrase, sous la colonne)
+          'C\'est ma chambre.',
+          'C\'est mon cartable.',
+          'Elle a un cartable.',
+          'Il y a des hommes sur la Terre.',
+          'Il y a des peluches dans ma maison.',
+          'Ma trousse est dans ma chambre.',
+          'Mon cartable est dans ma chambre.',
+          'Ma mamie a lu des livres de ma bibliothèque.',
+          // Colonne de droite
+          'C\'est ma trousse.',
+          'Je lis mon livre.',
+          'C\'est ma bibliothèque.',
+          'Elle a une trousse.',
+          'Le lit est dans ma chambre.',
+          'Il y a un crayon dans mon cartable.',
+          'Il y a des livres dans mon cartable.'
+        ]
+      },
+      {
+        id: 'mots',
+        titre: 'Mots de l\'album',
+        type: 'mot',
+        parties: 1,
+        items: [
+          'maison', 'ma', 'mot', 'mon', 'mes', 'de', 'du', 'des', 'c\'est', 'elle',
+          'et', 'le', 'la', 'coffre', 'crayon', 'cartable', 'trousse', 'Terre', 'une',
+          'bibliothèque', 'peluches', 'chambre', 'hommes'
         ]
       }
     ]

@@ -7,6 +7,7 @@
  *   #/22/mots/2             -> fiche 22, exercice « mots », partie 2
  *   #/maths/ajout/1         -> mathématique, partie 1
  *   #/chat/textes/1         -> le chat, textes 1 à 3
+ *   #/ordre/mots/1          -> lettres à remettre dans l'ordre, partie 1
  * Les étoiles ne sont gardées qu'en mémoire : changer d'activité repart de 0.
  */
 
@@ -138,13 +139,15 @@ let pauseJusqua = 0;
 
 function demarrerActivite(activite) {
   // choix, message, bravo : utilisés seulement par les calculs ; muettes, connus : par les textes.
-  etat = { activite, index: 0, choix: null, message: '', bravo: false, muettes: false, connus: false };
+  // tuiles, places : utilisés par les mots en ordre.
+  etat = { activite, index: 0, choix: null, message: '', bravo: false, muettes: false, connus: false, tuiles: null, places: [] };
   afficherActivite();
 }
 
 function valider() {
   if (!etat || etat.index >= etat.activite.items.length) return;
   if (etat.activite.exercice.type === 'calcul') { validerCalcul(); return; }
+  if (etat.activite.exercice.type === 'ordre') { validerOrdre(); return; }
   if (Date.now() < pauseJusqua) return;
   pauseJusqua = Date.now() + PAUSE_APRES_VALIDER_MS;
   etat.index++;
@@ -173,7 +176,25 @@ function remettreAZero() {
 function effacerChoix() {
   etat.choix = null;
   etat.message = '';
+  etat.tuiles = null;
+  etat.places = [];
   effacerCouleurs();
+}
+
+// Bonne réponse : « Bravo ! », une étoile, puis l'élément suivant après une courte pause.
+function reussir() {
+  etat.bravo = true;
+  etat.message = 'Bravo !';
+  afficherActivite();
+  const enCours = etat;
+  setTimeout(() => {
+    // Rien à faire si on a changé d'activité ou remis à zéro entre-temps.
+    if (etat !== enCours || !etat.bravo) return;
+    etat.bravo = false;
+    etat.index++;
+    effacerChoix();
+    afficherActivite();
+  }, PAUSE_BRAVO_MS);
 }
 
 function reponseCalcul(item) {
@@ -197,18 +218,7 @@ function validerCalcul() {
     afficherActivite();
     return;
   }
-  etat.bravo = true;
-  etat.message = 'Bravo !';
-  afficherActivite();
-  const enCours = etat;
-  setTimeout(() => {
-    // Rien à faire si on a changé d'activité ou remis à zéro entre-temps.
-    if (etat !== enCours || !etat.bravo) return;
-    etat.bravo = false;
-    etat.index++;
-    effacerChoix();
-    afficherActivite();
-  }, PAUSE_BRAVO_MS);
+  reussir();
 }
 
 function dessinCalcul(item) {
@@ -231,6 +241,72 @@ function clavierNombres() {
     boutons += `<button type="button" class="btn btn-nombre ${etat.choix === n ? 'choisi' : ''}" data-nombre="${n}" ${etat.bravo ? 'disabled' : ''}>${n}</button>`;
   }
   return `<div class="nombres">${boutons}</div>`;
+}
+
+/* ---------- Mots en ordre : toucher les lettres dans l'ordre, puis valider ---------- */
+
+// etat.tuiles : les lettres affichées, dans leur ordre de départ.
+// etat.places : les numéros des tuiles posées dans les cases, dans l'ordre choisi.
+function preparerTuiles(item) {
+  if (etat.tuiles === null) etat.tuiles = item.lettres.slice(); // première fois : l'ordre de la fiche
+}
+
+function melangerTuiles(item) {
+  let tuiles = item.lettres.slice();
+  for (let essai = 0; essai < 20; essai++) {
+    for (let i = tuiles.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tuiles[i], tuiles[j]] = [tuiles[j], tuiles[i]];
+    }
+    if (tuiles.join('') !== item.mot) break; // jamais déjà dans le bon ordre
+  }
+  etat.tuiles = tuiles;
+  etat.places = [];
+}
+
+function poserTuile(id) {
+  if (!etat || etat.bravo || etat.places.includes(id)) return;
+  etat.places.push(id);
+  etat.message = '';
+  afficherActivite();
+}
+
+function retirerTuile(position) {
+  if (!etat || etat.bravo) return;
+  etat.places.splice(position, 1);
+  afficherActivite();
+}
+
+function validerOrdre() {
+  const item = etat.activite.items[etat.index];
+  if (etat.bravo || etat.places.length < item.lettres.length) return;
+  if (etat.places.map(id => etat.tuiles[id]).join('') !== item.mot) {
+    melangerTuiles(item);
+    etat.message = 'Essaie encore.';
+    afficherActivite();
+    return;
+  }
+  reussir();
+}
+
+function carteOrdre(item) {
+  preparerTuiles(item);
+  const inactif = etat.bravo ? 'disabled' : '';
+  const cases = item.lettres.map((_, i) => {
+    const id = etat.places[i];
+    return id === undefined
+      ? '<span class="case-vide"></span>'
+      : `<button type="button" class="btn tuile tuile-placee" data-retirer="${i}" ${inactif}>${echapper(etat.tuiles[id])}</button>`;
+  }).join('');
+  // Une tuile posée laisse une place vide : les autres lettres ne bougent pas.
+  const reserve = etat.tuiles.map((lettre, id) => etat.places.includes(id)
+    ? '<span class="tuile-partie"></span>'
+    : `<button type="button" class="btn tuile" data-tuile="${id}" ${inactif}>${echapper(lettre)}</button>`).join('');
+  return `
+    <img class="dessin-ordre" src="css/ordre/${item.dessin}.jpg" alt="">
+    <div class="cases">${cases}</div>
+    <div class="reserve">${reserve}</div>
+    <p class="message ${etat.bravo ? 'message-bravo' : ''}" aria-live="polite">${etat.message}</p>`;
 }
 
 /* ---------- Texte : une phrase de plus à chaque « Suite » ---------- */
@@ -288,6 +364,7 @@ function afficherActivite() {
   const fini = etat.index >= total;
   const calcul = a.exercice.type === 'calcul';
   const texte = a.exercice.type === 'texte';
+  const ordre = a.exercice.type === 'ordre';
   const etoiles = etat.index + (etat.bravo ? 1 : 0);
 
   let carte;
@@ -296,10 +373,14 @@ function afficherActivite() {
     const item = a.items[etat.index];
     if (calcul) carte = dessinCalcul(item);
     else if (texte) carte = carteTexte(item);
+    else if (ordre) carte = carteOrdre(item);
     else carte = `<p class="texte texte-${a.exercice.type}">${echapper(item)}</p>`;
+    const attendre = etat.bravo
+      || (calcul && etat.choix === null)
+      || (ordre && etat.places.length < item.lettres.length);
     boutons = `
       <button type="button" class="btn btn-outline-secondary btn-retour" id="btn-retour" ${etat.index === 0 || etat.bravo ? 'disabled' : ''}>← Retour</button>
-      <button type="button" class="btn btn-valider" id="btn-valider" ${calcul && (etat.choix === null || etat.bravo) ? 'disabled' : ''}>${texte ? 'Suite →' : 'Valider ✓'}</button>`;
+      <button type="button" class="btn btn-valider" id="btn-valider" ${attendre ? 'disabled' : ''}>${texte ? 'Suite →' : 'Valider ✓'}</button>`;
   } else {
     const suivante = activiteSuivante(a);
     carte = `
@@ -313,7 +394,7 @@ function afficherActivite() {
   }
 
   app.innerHTML = `
-    <div class="activite ${calcul && !fini ? 'activite-calcul' : ''}">
+    <div class="activite ${calcul && !fini ? 'activite-calcul' : ''} ${ordre && !fini ? 'activite-ordre' : ''}">
       <div class="activite-entete">
         <span class="activite-titre">${echapper(nomActivite(a))}</span>
         <span class="compteur" aria-live="polite"><span class="etoile">★</span> ${etoiles}</span>
@@ -330,6 +411,10 @@ function afficherActivite() {
   if (bValider) bValider.addEventListener('click', valider);
   app.querySelectorAll('[data-nombre]').forEach(b =>
     b.addEventListener('click', () => choisirNombre(Number(b.dataset.nombre))));
+  app.querySelectorAll('[data-tuile]').forEach(b =>
+    b.addEventListener('click', () => poserTuile(Number(b.dataset.tuile))));
+  app.querySelectorAll('[data-retirer]').forEach(b =>
+    b.addEventListener('click', () => retirerTuile(Number(b.dataset.retirer))));
   app.querySelectorAll('[data-couleur]').forEach(b =>
     b.addEventListener('click', () => basculerCouleur(b.dataset.couleur)));
   document.getElementById('btn-retour').addEventListener('click', retour);

@@ -22,6 +22,11 @@
  *
  *   motsConnus : mots entourés en bleu avec le bouton « Mots connus », en minuscules
  *
+ * Activité de mots en ordre (type 'ordre') : un dessin, des lettres à remettre dans l'ordre.
+ *   mot       : le mot à former (comparé aux lettres mises bout à bout)
+ *   dessin    : nom de l'image dans css/ordre/ (découpée dans images/ordre_N.jpg)
+ *   lettres   : les cases de la fiche, dans l'ordre de la fiche (« ch », « vr » restent ensemble)
+ *
  * Activité de calcul (type 'calcul') : un dessin par écran, un nombre à trouver.
  *   parties   : liste du nombre de calculs par partie, pour ne pas couper une fiche en deux
  *   dessin    : nom du dessin (voir DESSINS)
@@ -149,6 +154,45 @@ const FICHES = [
             'Les moustach{es} du chat s\'appell{ent} les "vibriss{es}".',
             'Ell{es} lui son{t} trè{s} util{es} pour la marche et pour la chasse.'
           ]
+        ]
+      }
+    ]
+  },
+  {
+    id: 'ordre',
+    titre: 'Ordre des lettres',
+    exercices: [
+      {
+        id: 'mots',
+        titre: 'Mots',
+        type: 'ordre',
+        parties: 3,
+        items: [
+          // Fiche ordre 1
+          { mot: 'île', dessin: 'ile', lettres: ['l', 'î', 'e'] },
+          { mot: 'fil', dessin: 'fil', lettres: ['l', 'f', 'i'] },
+          { mot: 'os', dessin: 'os', lettres: ['s', 'o'] },
+          { mot: 'lit', dessin: 'lit', lettres: ['i', 'l', 't'] },
+          // Fiche ordre 2
+          { mot: 'dos', dessin: 'dos', lettres: ['o', 'd', 's'] },
+          { mot: 'chat', dessin: 'chat', lettres: ['a', 'ch', 't'] },
+          { mot: 'mur', dessin: 'mur', lettres: ['m', 'r', 'u'] },
+          { mot: 'lama', dessin: 'lama', lettres: ['l', 'm', 'a', 'a'] },
+          // Fiche ordre 3
+          { mot: 'café', dessin: 'cafe', lettres: ['c', 'é', 'f', 'a'] },
+          { mot: 'papi', dessin: 'papi', lettres: ['p', 'i', 'a', 'p'] },
+          { mot: 'vélo', dessin: 'velo', lettres: ['l', 'o', 'v', 'é'] },
+          { mot: 'vache', dessin: 'vache', lettres: ['a', 'v', 'ch', 'e'] },
+          // Fiche ordre 4
+          { mot: 'mare', dessin: 'mare', lettres: ['m', 'r', 'e', 'a'] },
+          { mot: 'sac', dessin: 'sac', lettres: ['c', 's', 'a'] },
+          { mot: 'ananas', dessin: 'ananas', lettres: ['a', 's', 'a', 'n', 'n', 'a'] },
+          { mot: 'lune', dessin: 'lune', lettres: ['l', 'n', 'e', 'u'] },
+          // Fiche ordre 5
+          { mot: 'caméra', dessin: 'camera', lettres: ['c', 'a', 'r', 'a', 'm', 'é'] },
+          { mot: 'niche', dessin: 'niche', lettres: ['ch', 'e', 'n', 'i'] },
+          { mot: 'cheval', dessin: 'cheval', lettres: ['ch', 'a', 'v', 'l', 'e'] },
+          { mot: 'livre', dessin: 'livre', lettres: ['l', 'vr', 'e', 'i'] }
         ]
       }
     ]

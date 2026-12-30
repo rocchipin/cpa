@@ -156,3 +156,28 @@ body {
   .btn-nombre { min-height: 3.25rem; }
   .activite-calcul .boutons .btn { min-height: 3.5rem; padding: .25rem; font-size: 1.25rem; white-space: nowrap; }
 }
+
+/* ---------- Mots en ordre ---------- */
+.activite-ordre { gap: .6rem; }
+.activite-ordre .carte { padding: .75rem; min-height: 0; gap: .9rem; }
+/* La hauteur du dessin suit l'écran pour que les lettres et les boutons restent visibles. */
+.dessin-ordre { max-width: 100%; height: calc(100dvh - 520px); min-height: 130px; max-height: 320px; object-fit: contain; border-radius: .75rem; }
+.cases, .reserve { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.tuile, .case-vide, .tuile-partie {
+  width: clamp(3rem, 13vw, 4.5rem);
+  height: clamp(3.4rem, 14vw, 4.8rem);
+  border-radius: .75rem;
+}
+.tuile {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+  font-weight: 700;
+  color: var(--texte);
+  background: #fff;
+  border: 2px solid #94A3B8;
+}
+.tuile:disabled { opacity: 1; color: var(--texte); }
+.tuile-placee, .tuile-placee:disabled { border-color: var(--vert); background: #EAF4EE; }
+.case-vide { display: block; border: 2px dashed #94A3B8; background: #F8FAFC; }
+.tuile-partie { display: block; }
